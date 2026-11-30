@@ -2,9 +2,27 @@ import { NextResponse } from "next/server";
 import { createBackendComplaint } from "@/lib/backendApi";
 import { saveComplaintDocuments } from "@/lib/db";
 import { sendComplaintConfirmationEmail } from "@/lib/emailService";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
   try {
+    const clientIp = getClientIp(request);
+    const rateCheck = checkRateLimit(`complaint:${clientIp}`, { limit: 5, windowMs: 60000 });
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Too many submissions from this connection. Please wait ${rateCheck.resetInSeconds} seconds before submitting another complaint.`,
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rateCheck.resetInSeconds),
+          },
+        }
+      );
+    }
+
     const body = await request.json();
     const {
       fullName,
