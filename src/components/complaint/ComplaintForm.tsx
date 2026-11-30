@@ -329,58 +329,8 @@ export default function ComplaintForm() {
   const [donateAmount, setDonateAmount] = useState<number>(250);
   const [customDonateAmount, setCustomDonateAmount] = useState<string>("250");
   const [copiedRef, setCopiedRef] = useState(false);
-  const [isDonating, setIsDonating] = useState<boolean>(false);
-  const [donateGatewayError, setDonateGatewayError] = useState<string | null>(null);
-
-  const handleVoluntaryDonation = async () => {
-    if (!ackData) return;
-    const amount = Number(donateAmount) || 250;
-    if (amount < 10) {
-      setDonateGatewayError("Please enter a donation amount of at least ₹10.");
-      return;
-    }
-    if (amount > 500) {
-      setDonateGatewayError("Voluntary contribution can be up to ₹500.");
-      return;
-    }
-
-    setIsDonating(true);
-    setDonateGatewayError(null);
-
-    try {
-      const res = await fetch("/api/donation", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          amount,
-          donorName: ackData.fullName || "Kind Citizen",
-          donorMobile: ackData.phone || undefined,
-          donorEmail: ackData.email || undefined,
-          isAnonymous: false,
-          cause: "Grievance Legal Aid & Public Support",
-          remark: `Voluntary Donation following Complaint Ticket: ${ackData.complaintRef}`,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Could not initiate payment session. Please try again.");
-      }
-
-      if (data.cashfreeOrder?.payment_session_id) {
-        await launchCashfreeCheckout({
-          paymentSessionId: data.cashfreeOrder.payment_session_id,
-          redirectTarget: "_self",
-        });
-      } else {
-        throw new Error("Missing Cashfree payment session ID. Please try again.");
-      }
-    } catch (err: any) {
-      console.error("Cashfree voluntary donation error:", err);
-      setDonateGatewayError(err?.message || "Failed to launch Cashfree payment gateway. Please retry.");
-      setIsDonating(false);
-    }
-  };
+  const [isDonating, setIsDonating] = useState(false);
+  const [donateError, setDonateError] = useState<string | null>(null);
 
   // Stop background scrolling when acknowledgement modal is open
   useEffect(() => {
@@ -526,6 +476,64 @@ export default function ComplaintForm() {
       setSubmitError("Network error. Unable to connect to server. Please try again.");
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleDonateNow = async () => {
+    if (!ackData) return;
+    const amount = Number(donateAmount) || 250;
+    if (amount < 10) {
+      setDonateError("Minimum voluntary contribution is ₹10.");
+      return;
+    }
+    if (amount > 500) {
+      setDonateError("Voluntary contribution limit is ₹500.");
+      return;
+    }
+
+    setIsDonating(true);
+    setDonateError(null);
+
+    try {
+      const res = await fetch("/api/donation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount,
+          donorName: ackData.fullName || "Kind Citizen",
+          donorMobile: ackData.phone || undefined,
+          donorEmail: ackData.email || undefined,
+          isAnonymous: false,
+          cause: "Complaint Grievance & Pro-Bono Legal Support",
+          remark: `Voluntary Legal Aid Donation linked to Complaint Ticket: ${ackData.complaintRef}`,
+          source: "Complaint Intake Receipt",
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setDonateError(data.error || "Failed to initialize payment gateway. Please try again.");
+        setIsDonating(false);
+        return;
+      }
+
+      if (data.cashfreeOrder?.payment_session_id) {
+        await launchCashfreeCheckout({
+          paymentSessionId: data.cashfreeOrder.payment_session_id,
+          redirectTarget: "_self",
+        });
+      } else {
+        setDonateError("Could not create Cashfree checkout session. Please try again.");
+        setIsDonating(false);
+      }
+    } catch (err: unknown) {
+      console.error("Donation gateway error:", err);
+      const errMsg =
+        err instanceof Error
+          ? err.message
+          : "Unable to connect to Cashfree payment gateway. Please check your internet connection.";
+      setDonateError(errMsg);
+      setIsDonating(false);
     }
   };
 
@@ -1421,14 +1429,17 @@ export default function ComplaintForm() {
 
                       <button
                         type="button"
-                        onClick={handleVoluntaryDonation}
+                        onClick={handleDonateNow}
                         disabled={isDonating}
                         className={styles.ackDonateSubmitBtn}
-                        title="Proceed to Cashfree Secure Payment Gateway"
+                        style={{
+                          cursor: isDonating ? "not-allowed" : "pointer",
+                          opacity: isDonating ? 0.75 : 1,
+                        }}
                       >
                         {isDonating ? (
                           <>
-                            <Loader2 size={14} className={styles.spinIcon} /> Processing...
+                            <Loader2 size={14} className={styles.ackSpinner} /> Processing...
                           </>
                         ) : (
                           <>
@@ -1438,19 +1449,9 @@ export default function ComplaintForm() {
                       </button>
                     </div>
 
-                    {donateGatewayError && (
-                      <div
-                        style={{
-                          marginTop: "8px",
-                          fontSize: "12px",
-                          color: "#f87171",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "6px",
-                        }}
-                      >
-                        <AlertCircle size={13} style={{ flexShrink: 0 }} />
-                        <span>{donateGatewayError}</span>
+                    {donateError && (
+                      <div className={styles.ackDonateError} role="alert">
+                        <AlertCircle size={13} /> {donateError}
                       </div>
                     )}
                   </div>
