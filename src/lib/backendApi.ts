@@ -1,4 +1,4 @@
-const DEFAULT_LOCAL_URL = "http://127.0.0.1:3000/api/v1";
+const DEFAULT_LOCAL_URL = "http://194.164.151.17:3000/api/v1";
 const DEFAULT_PROD_URL = "https://hrsjm.org/api/v1";
 
 export function getBackendApiUrl(): string {
@@ -350,6 +350,25 @@ export async function createBackendMembership(payload: {
 }
 
 /**
+ * Helper to get Cashfree PG credentials based on environment (SANDBOX vs PRODUCTION)
+ */
+function getCashfreeConfig() {
+  const isProd =
+    (process.env.CASHFREE_ENV || process.env.NEXT_PUBLIC_CASHFREE_MODE || "").toLowerCase() ===
+    "production";
+  const appId = isProd
+    ? (process.env.CASHFREE_APP_ID || "242204473d3adfc0752f9e7d0e402242")
+    : (process.env.Test_CASHFREE_APP_ID || process.env.TEST_CASHFREE_APP_ID || process.env.CASHFREE_TEST_APP_ID || process.env.CASHFREE_APP_ID || "193832513e297cea762ab341be238391");
+  const secretKey = isProd
+    ? (process.env.CASHFREE_SECRET_KEY || "4f4c882e7166c4af44bbf7a7cf6d14b6e6524b98")
+    : (process.env.Test_CASHFREE_SECRET_KEY || process.env.TEST_CASHFREE_SECRET_KEY || process.env.CASHFREE_TEST_SECRET_KEY || process.env.CASHFREE_SECRET_KEY || "41be1cddd6263a8190c19bef1651a0f0febeb200");
+  const apiVersion = process.env.CASHFREE_API_VERSION || "2023-08-01";
+  const baseUrl = isProd ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
+
+  return { isProd, appId, secretKey, apiVersion, baseUrl };
+}
+
+/**
  * Direct Cashfree PG Order Creation - creates order directly on Cashfree authoritative Gateway
  */
 export async function createDirectCashfreeOrder(payload: {
@@ -362,13 +381,7 @@ export async function createDirectCashfreeOrder(payload: {
   returnUrl?: string;
   referenceId?: string;
 }): Promise<CashfreeOrderResponse> {
-  const appId = process.env.CASHFREE_APP_ID || "193832513e297cea762ab341be238391";
-  const secretKey = process.env.CASHFREE_SECRET_KEY || "41be1cddd6263a8190c19bef1651a0f0febeb200";
-  const apiVersion = process.env.CASHFREE_API_VERSION || "2023-08-01";
-  const isProd =
-    (process.env.CASHFREE_ENV || process.env.NEXT_PUBLIC_CASHFREE_MODE || "").toLowerCase() ===
-    "production";
-  const baseUrl = isProd ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
+  const { isProd, appId, secretKey, apiVersion, baseUrl } = getCashfreeConfig();
 
   const orderPrefix = payload.purpose === "donation" ? "hrsjm_don" : "hrsjm_mbr";
   const cleanRef = (payload.referenceId || Date.now().toString(36)).replace(/[^a-zA-Z0-9]/g, "").slice(0, 14);
@@ -490,13 +503,7 @@ export async function createCashfreeOrder(payload: {
  * Direct Cashfree PG Verification - queries Cashfree Gateway authoritative API directly
  */
 export async function verifyDirectlyWithCashfree(orderId: string): Promise<any> {
-  const appId = process.env.CASHFREE_APP_ID || "193832513e297cea762ab341be238391";
-  const secretKey = process.env.CASHFREE_SECRET_KEY || "41be1cddd6263a8190c19bef1651a0f0febeb200";
-  const apiVersion = process.env.CASHFREE_API_VERSION || "2023-08-01";
-  const isProd =
-    (process.env.CASHFREE_ENV || process.env.NEXT_PUBLIC_CASHFREE_MODE || "").toLowerCase() ===
-    "production";
-  const baseUrl = isProd ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
+  const { isProd, appId, secretKey, apiVersion, baseUrl } = getCashfreeConfig();
 
   const headers = {
     "x-client-id": appId,
@@ -655,13 +662,7 @@ export async function createDirectCashfreeSubscription(payload: {
   eventId?: string;
   panNumber?: string;
 }): Promise<CashfreeSubscriptionResponse> {
-  const appId = process.env.CASHFREE_APP_ID || "193832513e297cea762ab341be238391";
-  const secretKey = process.env.CASHFREE_SECRET_KEY || "41be1cddd6263a8190c19bef1651a0f0febeb200";
-  const apiVersion = process.env.CASHFREE_API_VERSION || "2023-08-01";
-  const isProd =
-    (process.env.CASHFREE_ENV || process.env.NEXT_PUBLIC_CASHFREE_MODE || "").toLowerCase() ===
-    "production";
-  const baseUrl = isProd ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
+  const { isProd, appId, secretKey, apiVersion, baseUrl } = getCashfreeConfig();
 
   const subId = `sub_hrsjm_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
   const cleanPhone = (payload.customerPhone || "").replace(/\D/g, "").slice(-10);
@@ -773,13 +774,7 @@ export async function createDirectCashfreeSubscription(payload: {
  * Direct Cashfree Subscription verification fallback
  */
 export async function verifyDirectlyWithCashfreeSubscription(subscriptionId: string): Promise<any> {
-  const appId = process.env.CASHFREE_APP_ID || "193832513e297cea762ab341be238391";
-  const secretKey = process.env.CASHFREE_SECRET_KEY || "41be1cddd6263a8190c19bef1651a0f0febeb200";
-  const apiVersion = process.env.CASHFREE_API_VERSION || "2023-08-01";
-  const isProd =
-    (process.env.CASHFREE_ENV || process.env.NEXT_PUBLIC_CASHFREE_MODE || "").toLowerCase() ===
-    "production";
-  const baseUrl = isProd ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
+  const { isProd, appId, secretKey, apiVersion, baseUrl } = getCashfreeConfig();
 
   try {
     const res = await fetch(`${baseUrl}/subscriptions/${encodeURIComponent(subscriptionId)}`, {

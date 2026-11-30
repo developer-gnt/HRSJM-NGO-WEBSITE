@@ -123,7 +123,7 @@ const organizationSchema = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         {/* Preload critical LCP Hero image & preconnect fonts to accelerate rendering */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
