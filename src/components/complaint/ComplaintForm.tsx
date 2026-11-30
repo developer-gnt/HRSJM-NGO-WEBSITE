@@ -22,7 +22,9 @@ import {
   Check,
   Copy,
   Mail,
+  Loader2,
 } from "lucide-react";
+import { launchCashfreeCheckout } from "@/lib/cashfreeCheckout";
 import { useScrollReveal, revealDelay, revealStagger } from "@/hooks/useScrollReveal";
 import styles from "./complaint.module.css";
 
@@ -327,6 +329,8 @@ export default function ComplaintForm() {
   const [donateAmount, setDonateAmount] = useState<number>(250);
   const [customDonateAmount, setCustomDonateAmount] = useState<string>("250");
   const [copiedRef, setCopiedRef] = useState(false);
+  const [isDonating, setIsDonating] = useState(false);
+  const [donateError, setDonateError] = useState<string | null>(null);
 
   // Stop background scrolling when acknowledgement modal is open
   useEffect(() => {
@@ -472,6 +476,64 @@ export default function ComplaintForm() {
       setSubmitError("Network error. Unable to connect to server. Please try again.");
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleDonateNow = async () => {
+    if (!ackData) return;
+    const amount = Number(donateAmount) || 250;
+    if (amount < 10) {
+      setDonateError("Minimum voluntary contribution is ₹10.");
+      return;
+    }
+    if (amount > 500) {
+      setDonateError("Voluntary contribution limit is ₹500.");
+      return;
+    }
+
+    setIsDonating(true);
+    setDonateError(null);
+
+    try {
+      const res = await fetch("/api/donation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount,
+          donorName: ackData.fullName || "Kind Citizen",
+          donorMobile: ackData.phone || undefined,
+          donorEmail: ackData.email || undefined,
+          isAnonymous: false,
+          cause: "Complaint Grievance & Pro-Bono Legal Support",
+          remark: `Voluntary Legal Aid Donation linked to Complaint Ticket: ${ackData.complaintRef}`,
+          source: "Complaint Intake Receipt",
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setDonateError(data.error || "Failed to initialize payment gateway. Please try again.");
+        setIsDonating(false);
+        return;
+      }
+
+      if (data.cashfreeOrder?.payment_session_id) {
+        await launchCashfreeCheckout({
+          paymentSessionId: data.cashfreeOrder.payment_session_id,
+          redirectTarget: "_self",
+        });
+      } else {
+        setDonateError("Could not create Cashfree checkout session. Please try again.");
+        setIsDonating(false);
+      }
+    } catch (err: unknown) {
+      console.error("Donation gateway error:", err);
+      const errMsg =
+        err instanceof Error
+          ? err.message
+          : "Unable to connect to Cashfree payment gateway. Please check your internet connection.";
+      setDonateError(errMsg);
+      setIsDonating(false);
     }
   };
 
@@ -1145,9 +1207,9 @@ export default function ComplaintForm() {
                   <div className={styles.ackOrgInfo}>
                     <div className={styles.ackOrgName}>HUMAN RIGHTS &amp; SOCIAL JUSTICE MISSION</div>
                     <div className={styles.ackOrgSubtitle}>
-                      <span>राष्ट्रीय मानवाधिकार एवं सामाजिक न्याय मिशन</span>
+                      <span>मानवाधिकार एवं सामाजिक न्याय मिशन</span>
                       <span className={styles.ackOrgDivider}>•</span>
-                      <span>Govt. Regd. Grievance Cell</span>
+                      <span>HRSJM Grievance Cell</span>
                     </div>
                   </div>
                 </div>
@@ -1365,15 +1427,33 @@ export default function ComplaintForm() {
                         />
                       </div>
 
-                      <Link
-                        href={`/donation?amount=${donateAmount || 250}&name=${encodeURIComponent(
-                          ackData.fullName
-                        )}&phone=${encodeURIComponent(ackData.phone)}`}
+                      <button
+                        type="button"
+                        onClick={handleDonateNow}
+                        disabled={isDonating}
                         className={styles.ackDonateSubmitBtn}
+                        style={{
+                          cursor: isDonating ? "not-allowed" : "pointer",
+                          opacity: isDonating ? 0.75 : 1,
+                        }}
                       >
-                        <Heart size={14} fill="#031d38" /> Donate ₹{donateAmount || 250} Now
-                      </Link>
+                        {isDonating ? (
+                          <>
+                            <Loader2 size={14} className={styles.ackSpinner} /> Processing...
+                          </>
+                        ) : (
+                          <>
+                            <Heart size={14} fill="#031d38" /> Donate ₹{donateAmount || 250} Now
+                          </>
+                        )}
+                      </button>
                     </div>
+
+                    {donateError && (
+                      <div className={styles.ackDonateError} role="alert">
+                        <AlertCircle size={13} /> {donateError}
+                      </div>
+                    )}
                   </div>
 
                   {/* Option 2: Join as a Member */}
