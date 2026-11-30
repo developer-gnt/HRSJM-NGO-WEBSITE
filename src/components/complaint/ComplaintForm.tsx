@@ -22,7 +22,9 @@ import {
   Check,
   Copy,
   Mail,
+  Loader2,
 } from "lucide-react";
+import { launchCashfreeCheckout } from "@/lib/cashfreeCheckout";
 import { useScrollReveal, revealDelay, revealStagger } from "@/hooks/useScrollReveal";
 import styles from "./complaint.module.css";
 
@@ -327,6 +329,58 @@ export default function ComplaintForm() {
   const [donateAmount, setDonateAmount] = useState<number>(250);
   const [customDonateAmount, setCustomDonateAmount] = useState<string>("250");
   const [copiedRef, setCopiedRef] = useState(false);
+  const [isDonating, setIsDonating] = useState<boolean>(false);
+  const [donateGatewayError, setDonateGatewayError] = useState<string | null>(null);
+
+  const handleVoluntaryDonation = async () => {
+    if (!ackData) return;
+    const amount = Number(donateAmount) || 250;
+    if (amount < 10) {
+      setDonateGatewayError("Please enter a donation amount of at least ₹10.");
+      return;
+    }
+    if (amount > 500) {
+      setDonateGatewayError("Voluntary contribution can be up to ₹500.");
+      return;
+    }
+
+    setIsDonating(true);
+    setDonateGatewayError(null);
+
+    try {
+      const res = await fetch("/api/donation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount,
+          donorName: ackData.fullName || "Kind Citizen",
+          donorMobile: ackData.phone || undefined,
+          donorEmail: ackData.email || undefined,
+          isAnonymous: false,
+          cause: "Grievance Legal Aid & Public Support",
+          remark: `Voluntary Donation following Complaint Ticket: ${ackData.complaintRef}`,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Could not initiate payment session. Please try again.");
+      }
+
+      if (data.cashfreeOrder?.payment_session_id) {
+        await launchCashfreeCheckout({
+          paymentSessionId: data.cashfreeOrder.payment_session_id,
+          redirectTarget: "_self",
+        });
+      } else {
+        throw new Error("Missing Cashfree payment session ID. Please try again.");
+      }
+    } catch (err: any) {
+      console.error("Cashfree voluntary donation error:", err);
+      setDonateGatewayError(err?.message || "Failed to launch Cashfree payment gateway. Please retry.");
+      setIsDonating(false);
+    }
+  };
 
   // Stop background scrolling when acknowledgement modal is open
   useEffect(() => {
@@ -1145,9 +1199,9 @@ export default function ComplaintForm() {
                   <div className={styles.ackOrgInfo}>
                     <div className={styles.ackOrgName}>HUMAN RIGHTS &amp; SOCIAL JUSTICE MISSION</div>
                     <div className={styles.ackOrgSubtitle}>
-                      <span>राष्ट्रीय मानवाधिकार एवं सामाजिक न्याय मिशन</span>
+                      <span>मानवाधिकार एवं सामाजिक न्याय मिशन</span>
                       <span className={styles.ackOrgDivider}>•</span>
-                      <span>Govt. Regd. Grievance Cell</span>
+                      <span>HRSJM Grievance Cell</span>
                     </div>
                   </div>
                 </div>
@@ -1365,15 +1419,40 @@ export default function ComplaintForm() {
                         />
                       </div>
 
-                      <Link
-                        href={`/donation?amount=${donateAmount || 250}&name=${encodeURIComponent(
-                          ackData.fullName
-                        )}&phone=${encodeURIComponent(ackData.phone)}`}
+                      <button
+                        type="button"
+                        onClick={handleVoluntaryDonation}
+                        disabled={isDonating}
                         className={styles.ackDonateSubmitBtn}
+                        title="Proceed to Cashfree Secure Payment Gateway"
                       >
-                        <Heart size={14} fill="#031d38" /> Donate ₹{donateAmount || 250} Now
-                      </Link>
+                        {isDonating ? (
+                          <>
+                            <Loader2 size={14} className={styles.spinIcon} /> Processing...
+                          </>
+                        ) : (
+                          <>
+                            <Heart size={14} fill="#031d38" /> Donate ₹{donateAmount || 250} Now
+                          </>
+                        )}
+                      </button>
                     </div>
+
+                    {donateGatewayError && (
+                      <div
+                        style={{
+                          marginTop: "8px",
+                          fontSize: "12px",
+                          color: "#f87171",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "6px",
+                        }}
+                      >
+                        <AlertCircle size={13} style={{ flexShrink: 0 }} />
+                        <span>{donateGatewayError}</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Option 2: Join as a Member */}
