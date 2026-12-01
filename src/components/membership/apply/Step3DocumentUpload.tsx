@@ -158,7 +158,7 @@ export default function Step3DocumentUpload({
             </span>
             <div className={styles.docMetaText}>
               <h3 className={styles.docTitle}>
-                Identity Proof (Aadhar Card)
+                Identity Proof (Aadhaar Card)
               </h3>
               <p className={styles.docSubtitle}>
                 Aadhaar Card, PAN Card or Passport
@@ -517,7 +517,7 @@ export default function Step3DocumentUpload({
               className={styles.consentCheckbox}
             />
             <label htmlFor="consent-pledge" className={styles.consentLabel}>
-              <strong>Solemn Member Pledge:</strong> I solemnly take the HRSJM Membership Pledge:
+              <strong>Member&apos;s Solemn Pledge:</strong> I solemnly take the HRSJM Membership Pledge:
               I pledge to dedicate myself to the protection of human rights, observe the NGO&apos;s
               Code of Conduct, refrain from corrupt or anti-social activities, and certify that all
               documents and information provided are genuine. <span className={styles.fieldRequired}>*</span>

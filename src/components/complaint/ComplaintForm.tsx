@@ -876,7 +876,7 @@ export default function ComplaintForm() {
             {/* Ask whether reported to another department */}
             <div className={styles.deptSection}>
               <label className={styles.formLabel} style={{ marginBottom: "2px" }}>
-                Was this same issue reported to another department / authority?
+                Have you reported this issue to any other department or authority?
               </label>
               <p style={{ margin: "0 0 10px", fontSize: "12.5px", color: "#64748b" }}>
                 Let us know if you have previously filed this grievance with the Police, Court, or another commission.

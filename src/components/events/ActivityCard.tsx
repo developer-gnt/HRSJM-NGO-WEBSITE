@@ -53,7 +53,7 @@ export default function ActivityCard({ activity }: { activity: ActivityItem }) {
             </span>
           </div>
           <div className={styles.activityAction}>
-            <span>View Overview</span>
+            <span>View Event Overview</span>
             <ArrowRight size={13} aria-hidden="true" />
           </div>
         </div>
