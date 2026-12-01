@@ -68,7 +68,11 @@ export default async function FeaturedEvent({
     featuredEvent.short_information ||
     featuredEvent.description ||
     "Join our community initiative for human rights and public welfare.";
-  const imageSrc = resolveEventCoverImage(featuredEvent.cover_image_url, featuredEvent.category);
+  const imageSrc = resolveEventCoverImage(
+    featuredEvent.cover_image_url,
+    featuredEvent.category,
+    featuredEvent.id
+  );
   const detailHref = `/events/${featuredEvent.id}`;
   const donateHref = `/donation?event_id=${featuredEvent.id}&cause=${encodeURIComponent("Event: " + featuredEvent.title)}`;
 
@@ -130,7 +134,7 @@ export default async function FeaturedEvent({
               alt={title}
               fill
               sizes="(min-width: 1024px) 55vw, (min-width: 640px) 58vw, 100vw"
-              unoptimized={imageSrc.startsWith("data:")}
+              unoptimized={imageSrc.startsWith("data:") || imageSrc.startsWith("/api/")}
               style={{ objectFit: "cover", borderRadius: "12px" }}
             />
             {Boolean(featuredEvent.is_donation_enabled) && (

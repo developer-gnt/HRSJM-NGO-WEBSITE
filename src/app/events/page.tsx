@@ -69,7 +69,17 @@ export default async function EventsPage() {
           return clean === "featured" || clean === "featured event";
         })
       );
-      featuredEvent = explicitlyFeatured || upcomingData.items[0];
+      const rawFeatured = explicitlyFeatured || upcomingData.items[0];
+      if (rawFeatured) {
+        featuredEvent = {
+          ...rawFeatured,
+          cover_image_url: resolveEventCoverImage(
+            rawFeatured.cover_image_url,
+            rawFeatured.category,
+            rawFeatured.id
+          ),
+        };
+      }
 
       // Filter upcoming list so featured is not repeated if multiple exist
       const displayItems = (featuredEvent && upcomingData.items.length > 1)
@@ -87,7 +97,7 @@ export default async function EventsPage() {
         location: event.location || event.address || "India",
         status: "Upcoming",
         statusType: "open",
-        image: resolveEventCoverImage(event.cover_image_url, event.category),
+        image: resolveEventCoverImage(event.cover_image_url, event.category, event.id),
         action: {
           label: "Event Details",
           type: "link",
@@ -106,7 +116,7 @@ export default async function EventsPage() {
         date: formatEventDate(event.start_at),
         location: event.location || event.address || "India",
         category: event.category || "Community",
-        image: resolveEventCoverImage(event.cover_image_url, event.category),
+        image: resolveEventCoverImage(event.cover_image_url, event.category, event.id),
         href: `/events/${event.id}`,
       }));
     }

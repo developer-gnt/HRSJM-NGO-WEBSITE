@@ -1197,18 +1197,28 @@ export function formatEventTime(
 
 export function resolveEventCoverImage(
   coverImageUrl?: string | null,
-  category?: string
+  category?: string,
+  eventId?: string | null
 ): string {
   if (
     coverImageUrl &&
     typeof coverImageUrl === "string" &&
-    coverImageUrl.trim().length > 0 &&
-    (coverImageUrl.startsWith("http://") ||
-      coverImageUrl.startsWith("https://") ||
-      coverImageUrl.startsWith("/") ||
-      coverImageUrl.startsWith("data:"))
+    coverImageUrl.trim().length > 0
   ) {
-    return coverImageUrl.trim();
+    const trimmed = coverImageUrl.trim();
+    if (trimmed.startsWith("data:")) {
+      if (eventId && eventId.trim().length > 0) {
+        return `/api/events/${encodeURIComponent(eventId.trim())}/image`;
+      }
+      return trimmed;
+    }
+    if (
+      trimmed.startsWith("http://") ||
+      trimmed.startsWith("https://") ||
+      trimmed.startsWith("/")
+    ) {
+      return trimmed;
+    }
   }
 
   const cat = (category || "").toLowerCase();
@@ -1286,12 +1296,17 @@ export async function fetchUpcomingEvents(params?: {
 /**
  * Fetch single event by ID directly from central database
  */
-export async function fetchEventById(id: string): Promise<BackendEvent | null> {
+export async function fetchEventById(
+  id: string,
+  init?: RequestInit
+): Promise<BackendEvent | null> {
   try {
+    const hasCustomCache = init?.cache !== undefined || init?.next !== undefined;
     const res = await backendFetch(`/events/${encodeURIComponent(id)}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-      next: { revalidate: 30 },
+      ...(hasCustomCache ? {} : { next: { revalidate: 30 } }),
+      ...init,
     });
 
     if (res.ok) {

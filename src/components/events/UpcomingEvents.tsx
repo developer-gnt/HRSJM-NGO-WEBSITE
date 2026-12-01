@@ -43,7 +43,7 @@ export default async function UpcomingEvents({
           location: event.location || event.address || "India",
           status: "Upcoming",
           statusType: "open",
-          image: resolveEventCoverImage(event.cover_image_url, event.category),
+          image: resolveEventCoverImage(event.cover_image_url, event.category, event.id),
           action: {
             label: "Event Details",
             type: "link",
