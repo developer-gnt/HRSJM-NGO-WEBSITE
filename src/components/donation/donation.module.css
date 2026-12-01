@@ -1152,7 +1152,23 @@
   }
 
   .supportsImage {
-    object-position: 72% center;
+    object-position: 88% center;
+  }
+
+  .supportsHeading {
+    align-self: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .supportsHeading::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 2.5px;
+    margin: 14px auto 0;
+    background: #fad25c;
+    border-radius: 999px;
   }
 
   .supportsList {
@@ -1790,11 +1806,21 @@
   }
 
   .ctaScript {
-    text-align: left;
+    align-self: center;
+    width: 100%;
+    padding-right: 0;
+    text-align: center;
+    margin: 14px 0 0;
+    font-size: clamp(16px, 4.6vw, 20px);
+    white-space: nowrap;
+  }
+
+  .ctaScript br {
+    display: none;
   }
 
   .ctaScriptLine {
-    margin-left: 0;
+    margin: 10px auto 0;
   }
 }
 

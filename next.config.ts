@@ -9,7 +9,7 @@ const cspDirectives = [
   "img-src 'self' data: blob: https: http:",
   "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https: http: ws: wss: https://*.cashfree.com",
-  "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://youtube.com https://www.youtube-nocookie.com https://*.cashfree.com https://payments.cashfree.com https://payments-test.cashfree.com",
+  "frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com https://www.youtube.com https://youtube.com https://www.youtube-nocookie.com https://*.cashfree.com https://payments.cashfree.com https://payments-test.cashfree.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self' https://*.cashfree.com https://payments.cashfree.com https://payments-test.cashfree.com",
