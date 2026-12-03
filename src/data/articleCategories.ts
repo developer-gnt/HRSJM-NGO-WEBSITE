@@ -26,7 +26,7 @@ export const articleCategories: ArticleCategory[] = [
     href: "/news",
     icon: Newspaper,
     description:
-      "Every update, story, insight and announcement from Human Rights & Social Justice Mission in one place.",
+      "Every update, story, insight and announcement from Human Rights And Social Justice Mission in one place.",
   },
   {
     slug: "announcements",

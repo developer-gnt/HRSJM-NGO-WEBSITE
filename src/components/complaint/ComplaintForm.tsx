@@ -1207,7 +1207,7 @@ export default function ComplaintForm() {
                   <div className={styles.ackOrgInfo}>
                     <div className={styles.ackOrgName}>HUMAN RIGHTS &amp; SOCIAL JUSTICE MISSION</div>
                     <div className={styles.ackOrgSubtitle}>
-                      <span>मानवाधिकार एवं सामाजिक न्याय मिशन</span>
+                      <span>मानव अधिकार एवं सामाजिक न्याय मिशन</span>
                       <span className={styles.ackOrgDivider}>•</span>
                       <span>HRSJM Grievance Cell</span>
                     </div>

@@ -44,21 +44,21 @@ const RECENT_POSTS = [
   },
   {
     id: "world-food-day",
-    title: "World Food Day – Human Rights & Social Justice Mission (HRSJM)",
+    title: "World Food Day – Human Rights And Social Justice Mission (HRSJM)",
     date: "October 16, 2026",
     href: "/events/world-food-day-human-rights-and-social-justice-mission",
     thumb: "/images/activities/world-food-day.jpg",
   },
   {
     id: "hrsjm-mission",
-    title: "HUMAN RIGHTS & SOCIAL JUSTICE MISSION (HRSJM)",
+    title: "Human Rights And Social Justice Mission (HRSJM)",
     date: "October 15, 2026",
     href: "/events/human-rights-social-justice-mission",
     thumb: "/images/activities/hrsjm-org-banner-card.jpg",
   },
   {
     id: "14-years-journey",
-    title: "HUMAN RIGHTS & SOCIAL JUSTICE MISSION – 14 Years Journey",
+    title: "Human Rights And Social Justice Mission – 14 Years Journey",
     date: "October 12, 2026",
     href: "/events/human-rights-social-justice-mission-14-years-journey",
     thumb: "/images/activities/hrsjm-14-years-journey.jpg",
@@ -133,7 +133,7 @@ export default function HRSJMHistoryVision({ activity }: HRSJMHistoryVisionProps
             </li>
             <li className={styles.breadcrumbSep} aria-hidden="true">/</li>
             <li className={`${styles.breadcrumbItem} ${styles.breadcrumbActive}`} aria-current="page">
-              {activity?.title || "Human Rights & Social Justice Mission: History, Vision and Social Contribution"}
+              {activity?.title || "Human Rights And Social Justice Mission: History, Vision and Social Contribution"}
             </li>
           </ol>
         </nav>
@@ -172,7 +172,7 @@ export default function HRSJMHistoryVision({ activity }: HRSJMHistoryVisionProps
               onClick={() =>
                 openImageModal(
                   "/images/history-vision/hrsjm-better-tomorrow-banner.jpg",
-                  "Human Rights & Social Justice Mission – and a Better Tomorrow"
+                  "Human Rights And Social Justice Mission – and a Better Tomorrow"
                 )
               }
               role="button"
@@ -181,7 +181,7 @@ export default function HRSJMHistoryVision({ activity }: HRSJMHistoryVisionProps
                 if (e.key === "Enter" || e.key === " ") {
                   openImageModal(
                     "/images/history-vision/hrsjm-better-tomorrow-banner.jpg",
-                    "Human Rights & Social Justice Mission – and a Better Tomorrow"
+                    "Human Rights And Social Justice Mission – and a Better Tomorrow"
                   );
                 }
               }}
@@ -189,7 +189,7 @@ export default function HRSJMHistoryVision({ activity }: HRSJMHistoryVisionProps
             >
               <Image
                 src="/images/history-vision/hrsjm-better-tomorrow-banner.jpg"
-                alt="Human Rights & Social Justice Mission – and a Better Tomorrow Banner"
+                alt="Human Rights And Social Justice Mission – and a Better Tomorrow Banner"
                 width={1024}
                 height={640}
                 priority
@@ -235,7 +235,7 @@ export default function HRSJMHistoryVision({ activity }: HRSJMHistoryVisionProps
             >
               <Image
                 src="/images/history-vision/hrsjm-nuclear-tests-banner.jpg"
-                alt="29 August Human Rights & Social Justice Mission - Say No to Nuclear Tests, Say Yes to Peace - International Day Against Nuclear Tests"
+                alt="29 August Human Rights And Social Justice Mission - Say No to Nuclear Tests, Say Yes to Peace - International Day Against Nuclear Tests"
                 width={1024}
                 height={819}
                 className={styles.bannerImg}

@@ -52,7 +52,7 @@ export default function MaintenancePage() {
                 Human Rights &amp; Social Justice Mission
               </small>
               <span className={styles.brandHindi} lang="hi">
-                मानव अधिकार · सामाजिक न्याय
+                मानव अधिकार एवं सामाजिक न्याय मिशन
               </span>
             </div>
           </div>
@@ -183,9 +183,8 @@ export default function MaintenancePage() {
               type="button"
               onClick={handleRefresh}
               disabled={isRefreshing}
-              className={`${styles.refreshButton} ${
-                isRefreshing ? styles.refreshButtonDisabled : ""
-              }`}
+              className={`${styles.refreshButton} ${isRefreshing ? styles.refreshButtonDisabled : ""
+                }`}
               aria-label="Refresh page to check if maintenance is complete"
             >
               <RefreshCw

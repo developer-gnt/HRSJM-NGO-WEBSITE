@@ -41,28 +41,28 @@ interface HRSJMPovertyEradicationProps {
 const RECENT_POSTS = [
   {
     id: "world-food-day",
-    title: "World Food Day – Human Rights & Social Justice Mission (HRSJM)",
+    title: "World Food Day – Human Rights And Social Justice Mission (HRSJM)",
     date: "October 16, 2026",
     href: "/events/world-food-day-human-rights-and-social-justice-mission",
     thumb: "/images/activities/world-food-day.jpg",
   },
   {
     id: "hrsjm-mission",
-    title: "HUMAN RIGHTS & SOCIAL JUSTICE MISSION (HRSJM)",
+    title: "Human Rights And Social Justice Mission (HRSJM)",
     date: "October 15, 2026",
     href: "/events/human-rights-social-justice-mission",
     thumb: "/images/activities/hrsjm-org-banner-card.jpg",
   },
   {
     id: "history-vision",
-    title: "Human Rights & Social Justice Mission: History, Vision and Social Contribution",
+    title: "Human Rights And Social Justice Mission: History, Vision and Social Contribution",
     date: "October 14, 2026",
     href: "/events/human-rights-social-justice-mission-history-vision-social-contribution",
     thumb: "/images/activities/hrsjm-history-vision-social-contribution.jpg",
   },
   {
     id: "14-years-journey",
-    title: "HUMAN RIGHTS & SOCIAL JUSTICE MISSION – 14 Years Journey",
+    title: "Human Rights And Social Justice Mission – 14 Years Journey",
     date: "October 12, 2026",
     href: "/events/human-rights-social-justice-mission-14-years-journey",
     thumb: "/images/activities/hrsjm-14-years-journey.jpg",
@@ -246,7 +246,7 @@ export default function HRSJMPovertyEradication({ activity }: HRSJMPovertyEradic
               </div>
             </div>
 
-            {/* Card 1: HUMAN RIGHTS & SOCIAL JUSTICE MISSION (HRSJM) */}
+            {/* Card 1: Human Rights And Social Justice Mission (HRSJM) */}
             <div className={`${styles.povertyCard} ${styles.cardBorderBlue}`}>
               <div className={styles.cardHeader}>
                 <div className={styles.iconCircleBlue} aria-hidden="true">

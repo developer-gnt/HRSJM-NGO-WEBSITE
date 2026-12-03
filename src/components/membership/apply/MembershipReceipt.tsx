@@ -468,7 +468,7 @@ export default function MembershipReceipt({
               <img src="/logo.png" class="logo-img" alt="HRSJM Logo" />
               <div>
                 <h1 class="org-eng">Human Rights &amp; Social Justice Mission</h1>
-                <p class="org-hin">मानव अधिकार · सामाजिक न्याय</p>
+                <p class="org-hin">मानव अधिकार एवं सामाजिक न्याय मिशन</p>
               </div>
             </div>
 
@@ -597,7 +597,7 @@ export default function MembershipReceipt({
                 <img src="/logo.png" class="footer-logo" alt="HRSJM Logo" />
                 <div>
                   <div class="footer-org-eng">HUMAN RIGHTS &amp; SOCIAL JUSTICE MISSION</div>
-                  <div class="footer-org-hin">मानव अधिकार · सामाजिक न्याय</div>
+                  <div class="footer-org-hin">मानव अधिकार एवं सामाजिक न्याय मिशन</div>
                 </div>
               </div>
               <div class="contacts-right">
@@ -745,7 +745,7 @@ export default function MembershipReceipt({
               Human Rights &amp; Social Justice Mission
             </h1>
             <p className={styles.orgNameHindi}>
-              मानव अधिकार · सामाजिक न्याय
+              मानव अधिकार एवं सामाजिक न्याय मिशन
             </p>
           </div>
         </div>
@@ -931,7 +931,7 @@ export default function MembershipReceipt({
                   HUMAN RIGHTS &amp; SOCIAL JUSTICE MISSION
                 </span>
                 <span className={styles.footerOrgHin}>
-                  मानव अधिकार · सामाजिक न्याय
+                  मानव अधिकार एवं सामाजिक न्याय मिशन
                 </span>
               </div>
             </div>

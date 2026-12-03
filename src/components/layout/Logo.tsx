@@ -11,7 +11,7 @@ export default function Logo({ onNavigate }: LogoProps) {
     <Link
       className={styles.logo}
       href="/"
-      aria-label="Human Rights & Social Justice Mission home"
+      aria-label="Human Rights And Social Justice Mission home"
       onClick={onNavigate}
     >
       <Image
@@ -26,7 +26,7 @@ export default function Logo({ onNavigate }: LogoProps) {
       <span className={styles.logoCopy}>
         <small className={styles.logoTitle}>Human Rights &amp; Social Justice Mission</small>
         <span className={styles.logoHindi} lang="hi">
-          मानव अधिकार · सामाजिक न्याय
+          मानव अधिकार एवं सामाजिक न्याय मिशन
         </span>
       </span>
     </Link>
