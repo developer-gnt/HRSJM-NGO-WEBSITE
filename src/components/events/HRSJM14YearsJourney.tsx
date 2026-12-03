@@ -125,7 +125,7 @@ export default function HRSJM14YearsJourney({ activity }: HRSJM14YearsJourneyPro
             {/* Header Block */}
             <header className={styles.headerBlock}>
               <h2 className={styles.orgTitle}>
-                HUMAN RIGHTS &amp; SOCIAL JUSTICE MISSION – 14 Years Journey
+                Human Rights And Social Justice Mission – 14 Years Journey
               </h2>
               <div className={styles.metaBar}>
                 <span className={styles.metaItem}>
@@ -174,7 +174,7 @@ export default function HRSJM14YearsJourney({ activity }: HRSJM14YearsJourneyPro
             {/* Introductory Editorial Paragraph */}
             <div className={styles.editorialLead}>
               <p>
-                The <strong>Human Rights &amp; Social Justice Mission (HRSJM)</strong> is a government-registered,
+                The <strong>Human Rights And Social Justice Mission (HRSJM)</strong> is a government-registered,
                 democratic regional network and non-governmental organisation (NGO) in India. Headquartered with
                 a strong organisational structure in Mumbai, it has been working since 2012 to create awareness,
                 support vulnerable communities and encourage citizens to contribute towards a more just, peaceful
@@ -448,7 +448,7 @@ export default function HRSJM14YearsJourney({ activity }: HRSJM14YearsJourneyPro
             {/* Membership Steps */}
             <div className={styles.sidebarCard}>
               <h3 className={styles.sidebarCardTitle}>
-                Membership of Human Rights &amp; Social Justice Mission
+                Membership of Human Rights And Social Justice Mission
               </h3>
               <div className={styles.membershipSteps}>
                 <div className={styles.stepItem}>

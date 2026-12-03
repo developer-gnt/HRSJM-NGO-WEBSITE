@@ -254,7 +254,7 @@ export default function HRSJMPovertyEradication({ activity }: HRSJMPovertyEradic
                 </div>
                 <div>
                   <h3 className={styles.cardHeaderTitle}>
-                    HUMAN RIGHTS &amp; SOCIAL JUSTICE MISSION (HRSJM)
+                    Human Rights And Social Justice Mission (HRSJM)
                   </h3>
                   <p className={styles.cardHeaderSubtitle}>
                     Stand for Human Rights – Work for Social Justice
@@ -279,7 +279,7 @@ export default function HRSJMPovertyEradication({ activity }: HRSJMPovertyEradic
                 </h3>
               </div>
               <p className={styles.cardBodyText}>
-                Human Rights &amp; Social Justice Mission (HRSJM) is an organization dedicated to promoting
+                Human Rights And Social Justice Mission (HRSJM) is an organization dedicated to promoting
                 awareness of human rights, social justice, equality, dignity, fraternity and peaceful coexistence.
                 Through public awareness, social initiatives and community participation, the Mission seeks to
                 encourage citizens to understand their rights and responsibilities and contribute positively to
@@ -319,7 +319,7 @@ export default function HRSJMPovertyEradication({ activity }: HRSJMPovertyEradic
               </div>
               <p className={styles.cardBodyText}>
                 Are you passionate about helping people, supporting underprivileged communities and building a
-                fairer society? Become a member of the Human Rights &amp; Social Justice Mission and contribute
+                fairer society? Become a member of the Human Rights And Social Justice Mission and contribute
                 your time, dedication and efforts towards a better tomorrow.
               </p>
             </div>
@@ -401,7 +401,7 @@ export default function HRSJMPovertyEradication({ activity }: HRSJMPovertyEradic
 
             {/* Card 8: Bottom Mission Summary & Hashtags Box */}
             <div className={styles.hashtagsBox}>
-              <h4 className={styles.hashtagsTitle}>Human Rights &amp; Social Justice Mission</h4>
+              <h4 className={styles.hashtagsTitle}>Human Rights And Social Justice Mission</h4>
               <p className={styles.hashtagsSub}>
                 Justice for All • Equality for All • Education for All • More Members, Greater Awareness, Stronger Communities, A Better India.
               </p>

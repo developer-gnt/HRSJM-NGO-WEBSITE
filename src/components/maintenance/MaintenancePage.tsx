@@ -49,7 +49,7 @@ export default function MaintenancePage() {
             />
             <div className={styles.brandCopy}>
               <small className={styles.brandSubtitle}>
-                Human Rights &amp; Social Justice Mission
+                Human Rights And Social Justice Mission
               </small>
               <span className={styles.brandHindi} lang="hi">
                 मानव अधिकार एवं सामाजिक न्याय मिशन
@@ -235,7 +235,7 @@ export default function MaintenancePage() {
           </ul>
 
           <p className={styles.copyright}>
-            &copy; {new Date().getFullYear()} Human Rights &amp; Social Justice Mission (HRSJM). All rights reserved.
+            &copy; {new Date().getFullYear()} Human Rights And Social Justice Mission (HRSJM). All rights reserved.
           </p>
         </div>
       </footer>

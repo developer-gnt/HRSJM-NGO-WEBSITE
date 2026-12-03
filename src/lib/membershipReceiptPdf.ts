@@ -88,7 +88,7 @@ export async function generateMembershipReceiptPdfBytes(data: ReceiptPdfData): P
     color: SLATE,
   });
 
-  page.drawText("Regd. Under Indian Trusts Act 1882 | NITI Aayog NGO Darpan: MH/2021/0284897 | 80G Certified", {
+  page.drawText("Regd. Under Indian Trusts Act 1882 | 80G Certified", {
     x: headerX,
     y: y - 64,
     size: 7.5,

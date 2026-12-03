@@ -148,7 +148,7 @@ export default function HRSJMHistoryVision({ activity }: HRSJMHistoryVisionProps
             {/* Header Block */}
             <header className={styles.headerBlock}>
               <h2 className={styles.orgTitle}>
-                Human Rights &amp; Social Justice Mission: History, Vision and Social Contribution
+                Human Rights And Social Justice Mission: History, Vision and Social Contribution
               </h2>
               <div className={styles.metaBar}>
                 <span className={styles.metaItem}>
@@ -205,7 +205,7 @@ export default function HRSJMHistoryVision({ activity }: HRSJMHistoryVisionProps
             {/* Introductory Editorial Paragraph */}
             <div className={styles.editorialLead}>
               <p>
-                <strong>Human Rights &amp; Social Justice Mission (HRSJM)</strong> is an organization dedicated
+                <strong>Human Rights And Social Justice Mission (HRSJM)</strong> is an organization dedicated
                 to promoting awareness of human equality, dignity, fraternity and peaceful coexistence. Through
                 public awareness, social initiatives and community participation, the Mission seeks to encourage
                 citizens to understand their rights and responsibilities and contribute positively to society.
@@ -256,7 +256,7 @@ export default function HRSJMHistoryVision({ activity }: HRSJMHistoryVisionProps
                 <h3 className={styles.sectionCalloutTitle}>Our History and Journey</h3>
               </div>
               <p className={styles.sectionCalloutText}>
-                The journey of Human Rights &amp; Social Justice Mission has been shaped by the belief that every
+                The journey of Human Rights And Social Justice Mission has been shaped by the belief that every
                 person deserves dignity, equality and fair treatment, irrespective of social, economic, cultural
                 or other differences. Over the years, the Mission has focused on creating awareness about human rights
                 and social justice at the grassroots level. Its approach emphasizes awareness, guidance, responsible

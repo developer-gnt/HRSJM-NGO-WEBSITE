@@ -24,7 +24,7 @@ export default function Logo({ onNavigate }: LogoProps) {
         unoptimized
       />
       <span className={styles.logoCopy}>
-        <small className={styles.logoTitle}>Human Rights &amp; Social Justice Mission</small>
+        <small className={styles.logoTitle}>Human Rights And Social Justice Mission</small>
         <span className={styles.logoHindi} lang="hi">
           मानव अधिकार एवं सामाजिक न्याय मिशन
         </span>

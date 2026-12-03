@@ -148,9 +148,8 @@ export default function Step3DocumentUpload({
       <div className={styles.docCardsList}>
         {/* Document 1: Identity Proof */}
         <div
-          className={`${styles.docCard} ${
-            errors.idProof ? styles.docCardError : ""
-          }`}
+          className={`${styles.docCard} ${errors.idProof ? styles.docCardError : ""
+            }`}
         >
           <div className={styles.docCardMeta}>
             <span className={styles.docNumberBadge} aria-hidden="true">
@@ -241,9 +240,8 @@ export default function Step3DocumentUpload({
 
         {/* Document 2: Address Proof */}
         <div
-          className={`${styles.docCard} ${
-            errors.addressProof ? styles.docCardError : ""
-          }`}
+          className={`${styles.docCard} ${errors.addressProof ? styles.docCardError : ""
+            }`}
         >
           <div className={styles.docCardMeta}>
             <span className={styles.docNumberBadge} aria-hidden="true">
@@ -334,9 +332,8 @@ export default function Step3DocumentUpload({
 
         {/* Document 3: Qualification */}
         <div
-          className={`${styles.docCard} ${
-            errors.qualification ? styles.docCardError : ""
-          }`}
+          className={`${styles.docCard} ${errors.qualification ? styles.docCardError : ""
+            }`}
         >
           <div className={styles.docCardMeta}>
             <span className={styles.docNumberBadge} aria-hidden="true">
@@ -436,9 +433,8 @@ export default function Step3DocumentUpload({
         <div className={styles.consentList}>
           {/* 1. Privacy Policy Consent */}
           <div
-            className={`${styles.consentItem} ${
-              data.agreePrivacy ? styles.consentItemChecked : ""
-            } ${errors.agreePrivacy ? styles.consentItemError : ""}`}
+            className={`${styles.consentItem} ${data.agreePrivacy ? styles.consentItemChecked : ""
+              } ${errors.agreePrivacy ? styles.consentItemError : ""}`}
           >
             <input
               id="consent-privacy"
@@ -470,9 +466,8 @@ export default function Step3DocumentUpload({
 
           {/* 2. Terms & Conditions Consent */}
           <div
-            className={`${styles.consentItem} ${
-              data.agreeTerms ? styles.consentItemChecked : ""
-            } ${errors.agreeTerms ? styles.consentItemError : ""}`}
+            className={`${styles.consentItem} ${data.agreeTerms ? styles.consentItemChecked : ""
+              } ${errors.agreeTerms ? styles.consentItemError : ""}`}
           >
             <input
               id="consent-terms"
@@ -491,7 +486,7 @@ export default function Step3DocumentUpload({
               >
                 Terms &amp; Conditions
               </Link>{" "}
-              of Human Rights &amp; Social Justice Mission, and agree to abide by the
+              of Human Rights And Social Justice Mission, and agree to abide by the
               rules, aims, and constitution of the organization.{" "}
               <span className={styles.fieldRequired}>*</span>
             </label>
@@ -505,9 +500,8 @@ export default function Step3DocumentUpload({
 
           {/* 3. HRSJM Member Pledge */}
           <div
-            className={`${styles.consentItem} ${
-              data.agreePledge ? styles.consentItemChecked : ""
-            } ${errors.agreePledge ? styles.consentItemError : ""}`}
+            className={`${styles.consentItem} ${data.agreePledge ? styles.consentItemChecked : ""
+              } ${errors.agreePledge ? styles.consentItemError : ""}`}
           >
             <input
               id="consent-pledge"

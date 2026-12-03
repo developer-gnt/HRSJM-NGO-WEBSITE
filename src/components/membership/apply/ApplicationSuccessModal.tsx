@@ -87,7 +87,7 @@ export default function ApplicationSuccessModal({
             Application Submitted!
           </h3>
           <p className={styles.successSubtitle}>
-            Thank you for applying to Human Rights &amp; Social Justice Mission.
+            Thank you for applying to Human Rights And Social Justice Mission.
             Your payment has been confirmed and a thank-you receipt has been sent to{" "}
             {applicantEmail ? <strong>{applicantEmail}</strong> : "your registered email"}.
           </p>
