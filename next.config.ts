@@ -143,7 +143,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/login",
-        destination: "https://webapp.hrsjm.org/",
+        destination: "https://app.hrsjm.org/",
         permanent: false,
       },
     ];
