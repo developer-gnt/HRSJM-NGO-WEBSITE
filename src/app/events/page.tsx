@@ -74,7 +74,7 @@ async function EventsDynamicContent() {
     // Parallelize requests to backend API instead of waterfalls
     const [upcomingData, completedData] = await Promise.all([
       fetchUpcomingEvents({ status: "UPCOMING", limit: 20 }),
-      fetchUpcomingEvents({ status: "COMPLETED", limit: 20 }),
+      fetchUpcomingEvents({ status: "COMPLETED", limit: 6 }),
     ]);
 
     // 1. Process featured event from upcoming items

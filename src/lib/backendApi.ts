@@ -1437,7 +1437,7 @@ export async function fetchNews(params?: {
     const res = await backendFetch(`/news?${query.toString()}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-      cache: "no-store",
+      next: { revalidate: 30 },
     });
 
     if (res.ok) {
@@ -1563,7 +1563,7 @@ export async function fetchBlogs(params?: {
     const res = await backendFetch(`/blogs?${query.toString()}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
-      cache: "no-store",
+      next: { revalidate: 30 },
     });
 
     if (res.ok) {
