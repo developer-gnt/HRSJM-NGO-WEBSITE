@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { createOpenGraph, createTwitter } from "@/lib/seo";
 import type { Metadata } from "next";
 import EventsHero from "@/components/events/EventsHero";
@@ -34,14 +35,16 @@ export const metadata: Metadata = {
   },
   openGraph: createOpenGraph({
     title: "Events & Community Activities | HRSJM",
-    description: "Participate in nationwide legal awareness workshops, human rights rallies, charity drives, and grassroots community conferences organized by HRSJM across India.",
+    description:
+      "Participate in nationwide legal awareness workshops, human rights rallies, charity drives, and grassroots community conferences organized by HRSJM across India.",
     urlPath: "/events",
     image: "/logo.png",
     imageAlt: "Events & Community Activities | HRSJM",
   }),
   twitter: createTwitter({
     title: "Events & Community Activities | HRSJM",
-    description: "Participate in nationwide legal awareness workshops, human rights rallies, charity drives, and grassroots community conferences organized by HRSJM across India.",
+    description:
+      "Participate in nationwide legal awareness workshops, human rights rallies, charity drives, and grassroots community conferences organized by HRSJM across India.",
     image: "/logo.png",
   }),
 };
@@ -49,7 +52,20 @@ export const metadata: Metadata = {
 // Enable ISR (Incremental Static Regeneration) for fast page loads
 export const revalidate = 60;
 
-export default async function EventsPage() {
+function EventsContentSkeleton() {
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 animate-pulse">
+      <div className="h-64 rounded-2xl bg-[#0B2F52]/10" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="h-72 rounded-xl bg-[#0B2F52]/10" />
+        <div className="h-72 rounded-xl bg-[#0B2F52]/10" />
+        <div className="h-72 rounded-xl bg-[#0B2F52]/10" />
+      </div>
+    </section>
+  );
+}
+
+async function EventsDynamicContent() {
   let pastActivities: ActivityItem[] = [];
   let featuredEvent: BackendEvent | null = null;
   let upcomingEventItems: EventItem[] = [];
@@ -63,11 +79,14 @@ export default async function EventsPage() {
 
     // 1. Process featured event from upcoming items
     if (upcomingData.items && upcomingData.items.length > 0) {
-      const explicitlyFeatured = upcomingData.items.find((item: BackendEvent) =>
-        item.tags && Array.isArray(item.tags) && item.tags.some((t: string) => {
-          const clean = t.trim().toLowerCase();
-          return clean === "featured" || clean === "featured event";
-        })
+      const explicitlyFeatured = upcomingData.items.find(
+        (item: BackendEvent) =>
+          item.tags &&
+          Array.isArray(item.tags) &&
+          item.tags.some((t: string) => {
+            const clean = t.trim().toLowerCase();
+            return clean === "featured" || clean === "featured event";
+          })
       );
       const rawFeatured = explicitlyFeatured || upcomingData.items[0];
       if (rawFeatured) {
@@ -82,9 +101,12 @@ export default async function EventsPage() {
       }
 
       // Filter upcoming list so featured is not repeated if multiple exist
-      const displayItems = (featuredEvent && upcomingData.items.length > 1)
-        ? upcomingData.items.filter((item: BackendEvent) => item.id !== featuredEvent?.id)
-        : upcomingData.items;
+      const displayItems =
+        featuredEvent && upcomingData.items.length > 1
+          ? upcomingData.items.filter(
+              (item: BackendEvent) => item.id !== featuredEvent?.id
+            )
+          : upcomingData.items;
 
       upcomingEventItems = displayItems.map((event: BackendEvent) => ({
         id: event.id,
@@ -97,7 +119,11 @@ export default async function EventsPage() {
         location: event.location || event.address || "India",
         status: "Upcoming",
         statusType: "open",
-        image: resolveEventCoverImage(event.cover_image_url, event.category, event.id),
+        image: resolveEventCoverImage(
+          event.cover_image_url,
+          event.category,
+          event.id
+        ),
         action: {
           label: "Event Details",
           type: "link",
@@ -112,11 +138,18 @@ export default async function EventsPage() {
       pastActivities = completedData.items.map((event) => ({
         id: event.id,
         title: event.title,
-        subtitle: event.short_information || event.description?.slice(0, 80) || undefined,
+        subtitle:
+          event.short_information ||
+          event.description?.slice(0, 80) ||
+          undefined,
         date: formatEventDate(event.start_at),
         location: event.location || event.address || "India",
         category: event.category || "Community",
-        image: resolveEventCoverImage(event.cover_image_url, event.category, event.id),
+        image: resolveEventCoverImage(
+          event.cover_image_url,
+          event.category,
+          event.id
+        ),
         href: `/events/${event.id}`,
       }));
     }
@@ -126,10 +159,20 @@ export default async function EventsPage() {
 
   return (
     <>
-      <EventsHero />
       <FeaturedEvent initialEvent={featuredEvent} />
       <UpcomingEvents initialEvents={upcomingEventItems} />
       <PastActivities initialActivities={pastActivities} />
+    </>
+  );
+}
+
+export default function EventsPage() {
+  return (
+    <>
+      <EventsHero />
+      <Suspense fallback={<EventsContentSkeleton />}>
+        <EventsDynamicContent />
+      </Suspense>
       <EventsImpact />
       <Testimonials />
       <EventsNewsletter />

@@ -30,8 +30,8 @@ export async function POST(request: Request) {
         {
           success: false,
           error:
-            "Member login is hosted securely on the official HRSJM Member Portal. Please visit https://webapp.hrsjm.org to access your member dashboard.",
-          redirectUrl: "https://webapp.hrsjm.org",
+            "Member login is hosted securely on the official HRSJM Member Portal. Please visit https://app.hrsjm.org to access your member dashboard.",
+          redirectUrl: "https://app.hrsjm.org",
         },
         { status: 403 }
       );

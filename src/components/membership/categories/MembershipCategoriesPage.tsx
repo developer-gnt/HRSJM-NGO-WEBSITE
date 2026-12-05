@@ -82,7 +82,7 @@ export default function MembershipCategoriesPage() {
     const siteOrigin = "https://hrsjm.org";
     const shareUrl = `${siteOrigin}/membership/categories?cat=${item.srNo}&share=1`;
     const shareTitle = `${item.post} - HRSJM Membership`;
-    const shareText = `Join Human Rights And Social Justice Mission (HRSJM) as "${item.post}" (${item.fees} / ${item.duration || item.validity}). Qualification: ${item.qualification}.\n\nApply online:`;
+    const shareText = `Join Human Rights and Social Justice Mission (HRSJM) as "${item.post}" (${item.fees} / ${item.duration || item.validity}). Qualification: ${item.qualification}.\n\nApply online:`;
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

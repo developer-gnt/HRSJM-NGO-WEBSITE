@@ -64,7 +64,7 @@ export async function generateMembershipReceiptPdfBytes(data: ReceiptPdfData): P
   const headerX = logoDrawn ? margin + 64 : margin;
 
   // Header Typography
-  page.drawText("Human Rights And Social Justice Mission", {
+  page.drawText("Human Rights and Social Justice Mission", {
     x: headerX,
     y: y - 28,
     size: 15,
@@ -339,7 +339,7 @@ export async function generateMembershipReceiptPdfBytes(data: ReceiptPdfData): P
   // Footer Accent Bar & Copyright
   page.drawRectangle({ x: 0, y: 0, width, height: 6, color: GOLD });
   page.drawText(
-    "Human Rights And Social Justice Mission • OFFICIAL DIGITAL ACKNOWLEDGMENT • HTTPS://HRSJM.ORG",
+    "Human Rights and Social Justice Mission • OFFICIAL DIGITAL ACKNOWLEDGMENT • HTTPS://HRSJM.ORG",
     {
       x: margin,
       y: 16,

@@ -55,7 +55,7 @@ export default function NewsHero() {
             awareness resources from Human Rights And Social Justice Mission.
           </p>
           <div className={styles.actions} data-reveal style={revealDelay(4)}>
-            <Link href="#featured-article" className={styles.btnGold}>
+            <Link href="#blogs-section" className={styles.btnGold}>
               Browse Articles
               <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </Link>
