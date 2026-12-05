@@ -1394,12 +1394,15 @@ export function resolveNewsThumbnail(
     return "/images/news-featured-supreme-court.png";
   }
   if (cat.includes("relief") || cat.includes("aid") || cat.includes("flood")) {
-    return "/images/events-community-tree-drive.jpg";
+    return "/images/story-2.png";
   }
   if (cat.includes("health") || cat.includes("blood") || cat.includes("camp")) {
     return "/images/events-featured-legal-camp.jpg";
   }
-  return "/images/events-child-rights-workshop.jpg";
+  if (cat.includes("social") || cat.includes("justice") || cat.includes("right")) {
+    return "/images/news-knowledge-bg.png";
+  }
+  return "/images/news-featured-supreme-court.png";
 }
 
 /**
@@ -1503,4 +1506,131 @@ export async function fetchNewsByIdOrSlug(idOrSlug: string): Promise<BackendNews
 
   return null;
 }
+
+export interface BackendBlog {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  content: string;
+  category: string;
+  status: string;
+  published_at?: string | null;
+  views?: number;
+  thumbnail_url?: string | null;
+  author?: string | null;
+  tags?: string[] | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface BlogsListApiResponse {
+  items: BackendBlog[];
+  totalCount: number;
+  page: number;
+  limit: number;
+}
+
+/**
+ * Fetch published blogs directly from the central database API (/blogs).
+ */
+export async function fetchBlogs(params?: {
+  status?: string;
+  category?: string;
+  search?: string;
+  page?: number;
+  limit?: number;
+}): Promise<BlogsListApiResponse> {
+  const query = new URLSearchParams();
+  query.append("status", params?.status || "PUBLISHED");
+  if (
+    params?.category &&
+    params.category !== "All" &&
+    params.category !== "All Articles" &&
+    params.category !== "All Posts"
+  ) {
+    query.append("category", params.category);
+  }
+  if (params?.search && params.search.trim()) {
+    query.append("search", params.search.trim());
+  }
+  if (params?.page) {
+    query.append("page", String(params.page));
+  }
+  query.append("limit", String(params?.limit || 50));
+
+  try {
+    const res = await backendFetch(`/blogs?${query.toString()}`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+      cache: "no-store",
+    });
+
+    if (res.ok) {
+      const json = await res.json();
+      const data = json?.data || json;
+      const items: BackendBlog[] = Array.isArray(data?.items)
+        ? data.items
+        : Array.isArray(data)
+          ? data
+          : [];
+      return {
+        items,
+        totalCount: data?.meta?.total ?? items.length,
+        page: data?.meta?.page ?? (params?.page || 1),
+        limit: data?.meta?.limit ?? (params?.limit || 50),
+      };
+    }
+  } catch (err: any) {
+    console.warn("fetchBlogs warning:", err.message);
+  }
+
+  return {
+    items: [],
+    totalCount: 0,
+    page: 1,
+    limit: 50,
+  };
+}
+
+/**
+ * Fetch single blog by UUID or slug.
+ */
+export async function fetchBlogByIdOrSlug(idOrSlug: string): Promise<BackendBlog | null> {
+  const clean = (idOrSlug || "").trim();
+  if (!clean) return null;
+
+  const isUuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(clean);
+
+  if (isUuid) {
+    try {
+      const res = await backendFetch(`/blogs/${clean}`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const data = json?.data || json;
+        if (data?.id) return data;
+      }
+    } catch (err: any) {
+      console.warn("fetchBlogByIdOrSlug direct lookup warning:", err.message);
+    }
+  }
+
+  try {
+    const listRes = await fetchBlogs({ limit: 100 });
+    const match = listRes.items.find(
+      (item) => item.slug === clean || item.id === clean
+    );
+    if (match) return match;
+  } catch (err: any) {
+    console.warn("fetchBlogByIdOrSlug search warning:", err.message);
+  }
+
+  return null;
+}
+
 

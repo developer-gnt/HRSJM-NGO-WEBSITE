@@ -44,21 +44,21 @@ const RECENT_POSTS: RecentPostItem[] = [
   },
   {
     id: "world-food-day",
-    title: "World Food Day – Human Rights And Social Justice Mission (HRSJM)",
+    title: "World Food Day – Human Rights and Social Justice Mission (HRSJM)",
     date: "October 16, 2026",
     thumb: "/images/activities/world-food-day.jpg",
     href: "/events/world-food-day-human-rights-and-social-justice-mission",
   },
   {
     id: "hrsjm-mission",
-    title: "Human Rights And Social Justice Mission (HRSJM)",
+    title: "Human Rights and Social Justice Mission (HRSJM)",
     date: "October 15, 2026",
     thumb: "/images/activities/hrsjm-org-banner-card.jpg",
     href: "/events/human-rights-social-justice-mission",
   },
   {
     id: "history-vision",
-    title: "Human Rights And Social Justice Mission: History, Vision and Social Contribution",
+    title: "Human Rights and Social Justice Mission: History, Vision and Social Contribution",
     date: "October 14, 2026",
     thumb: "/images/activities/hrsjm-history-vision-social-contribution.jpg",
     href: "/events/human-rights-social-justice-mission-history-vision-social-contribution",
@@ -158,7 +158,7 @@ export default function HRSJM14YearsJourney({ activity }: HRSJM14YearsJourneyPro
             >
               <Image
                 src="/images/journey/hrsjm-14-years-banner.jpg"
-                alt="Human Rights And Social Justice Mission – 14 Years Journey Banner"
+                alt="Human Rights and Social Justice Mission – 14 Years Journey Banner"
                 width={1024}
                 height={640}
                 priority

@@ -11,7 +11,7 @@ export default function Logo({ onNavigate }: LogoProps) {
     <Link
       className={styles.logo}
       href="/"
-      aria-label="Human Rights And Social Justice Mission home"
+      aria-label="Human Rights and Social Justice Mission home"
       onClick={onNavigate}
     >
       <Image

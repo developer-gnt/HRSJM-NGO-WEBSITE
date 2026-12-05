@@ -39,7 +39,7 @@ export function createOpenGraph({
     type,
     locale: "en_IN",
     url: fullUrl,
-    siteName: "HRSJM - Human Rights And Social Justice Mission",
+    siteName: "HRSJM - Human Rights and Social Justice Mission",
     title,
     description,
     images: [

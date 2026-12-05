@@ -354,7 +354,7 @@ function PaymentCallbackContent() {
             ? "Thank you for joining our mission with a recurring monthly contribution. Your support provides predictable, lasting impact for human dignity and legal aid."
             : isDonation
               ? "Thank you for your generous support towards human dignity and justice. Your official donation receipt has been recorded."
-              : "Your membership application payment has been confirmed. Welcome to Human Rights And Social Justice Mission."}
+              : "Your membership application payment has been confirmed. Welcome to Human Rights and Social Justice Mission."}
         </p>
 
         {/* Receipt / Order Details Box */}

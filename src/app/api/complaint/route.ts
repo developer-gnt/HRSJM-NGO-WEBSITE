@@ -188,7 +188,7 @@ export async function POST(request: Request) {
       otherDeptName: otherDeptName?.trim() || null,
       otherDeptFileName: otherDeptFileName || null,
       message:
-        "Your complaint has been formally registered with Human Rights And Social Justice Mission (HRSJM). Our grievance verification and legal advocacy cell has recorded your case for statutory review.",
+        "Your complaint has been formally registered with Human Rights and Social Justice Mission (HRSJM). Our grievance verification and legal advocacy cell has recorded your case for statutory review.",
       submittedAt: new Date().toISOString(),
     });
   } catch (error: any) {
